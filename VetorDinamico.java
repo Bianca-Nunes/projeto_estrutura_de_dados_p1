@@ -1,6 +1,6 @@
 public class VetorDinamico {
     private Processo elementos [];
-    private int ocupacao;
+    private int ocupacao = 0;
     private int capacidadeInicial;
 
     public VetorDinamico() {
@@ -18,7 +18,6 @@ public class VetorDinamico {
             redimensionar(elementos.length * 2);
         }
         elementos[ocupacao] = processo;
-        elementos[ocupacao -1] = null;
         ocupacao++; 
     }
     public void redimensionar(int novaCapacidade){
@@ -55,5 +54,22 @@ public class VetorDinamico {
             }
         }
         return -1;
+    }
+    public int capacidade(){
+        return elementos.length;
+    }
+    public int tamanho(){
+        return ocupacao;
+    }
+    public Processo get(int indice) {
+        if (indice < 0 || indice >= ocupacao) {
+        return null;
+        }
+        return elementos[indice];
+    }
+    public class PilhaVaziaException extends RuntimeException {
+        public PilhaVaziaException() {
+            super("Pilha está vazia!");
+        }
     }
 }   
