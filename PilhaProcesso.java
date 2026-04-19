@@ -1,3 +1,6 @@
+// Esta implementação foi feita especificamente para o tipo Processo.
+// Caso seja necessário reutilizar essa estrutura para outros tipos de dados
+// Seria preciso reescrever toda a classe alterando o tipo dos elementos armazenados.
 
 public class PilhaProcesso {
     private VetorDinamico vetor;

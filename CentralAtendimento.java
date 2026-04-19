@@ -1,12 +1,13 @@
 public class CentralAtendimento {
-   
-    private PilhaProcesso pendentes;
+
+    private PilhaPrioridade pendentes;
     private PilhaProcesso historico;
 
     public CentralAtendimento() {
-        pendentes = new PilhaProcesso();
+        pendentes = new PilhaPrioridade();
         historico = new PilhaProcesso();
     }
+
     public void abrirProcesso(Processo p) {
         pendentes.push(p);
 
@@ -28,12 +29,11 @@ public class CentralAtendimento {
         pendentes.push(p);
     }
     public void listarPendentes() {
-        System.out.println("=== Pendentes ===");
-        pendentes.imprimir();
+        System.out.println("=== Pendentes (por prioridade) ===");
+        pendentes.listar();
     }
     public void listarHistorico() {
         System.out.println("=== Histórico ===");
         historico.imprimir();
     }
 }
-
